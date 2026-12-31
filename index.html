@@ -1,18 +1,41 @@
 <!doctype html>
 <html lang="nb">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
 <title>Eidsberg på sidelengs</title>
-<meta name="description" content="Kjør og drift på alle veiene i Eidsberg, på snø eller sommerføre.">
-<link rel="icon" href="./assets/icon-Hwut2oGz.svg">
-<style>html,body{background:#07090c;height:100%;margin:0;overflow:hidden}canvas#g{width:100%;height:100%;display:block;position:fixed;inset:0}</style>
-  <script type="module" crossorigin src="./assets/index-DIJ1CxW5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-bktEzjOj.css">
+<style id="portstil">
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 24%,#22323d,transparent 62%),#0a1016;color:#f8f6ef;font:16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:2rem 1.35rem}
+main{width:min(100%,25rem)}svg{width:100%;display:block;margin-bottom:1.7rem}
+h1{font:italic 900 clamp(2rem,8vw,2.55rem)/1.08 system-ui;letter-spacing:-.05em;text-transform:uppercase;margin:0 0 2rem}h1 span{color:#ffb440;display:block}
+label{display:block;font-size:.93rem;font-weight:650;margin-bottom:.6rem}
+input,button{border-radius:6px;display:block;width:100%;padding:.95rem 1rem;font:inherit}
+input{color:inherit;background:#081016;border:1px solid #657781;letter-spacing:.05em}input:focus-visible,button:focus-visible{outline:2px solid #ffb440;outline-offset:3px}
+button{margin-top:1rem;background:#ffb440;border:0;font-weight:800;color:#15100b;cursor:pointer}
+button:hover{background:#ffca75}button:disabled{opacity:.6}p{margin:.85rem 0 0;min-height:2.6em;font-size:.9rem;color:#d3dce2}
+</style>
 </head>
 <body>
-<canvas id="g"></canvas>
-<div id="ui"></div>
+<main>
+<svg viewBox="0 0 430 101" fill="none" stroke="#e4ebef" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+<path stroke="#8295a2" d="M0 92h427M50 99h145m149 0h38"/>
+<path d="M64 74H39l-4-10 4-27 68-6 24-26q54-6 116 0l45 29 100 8 9 5 3 26-45 2m-49 0H114M39 55l357 2M112 32l179 2M126 31l16-21 51-1-1 24m9 0-1-24 42 1 35 23m-149 4 1 30h148l-1-30m-81 0v30m-56-24h13m54 0h13"/>
+<path stroke="#ffb440" stroke-width="6" d="M39 43h17m323 6h19"/>
+<circle cx="89" cy="70" r="21" fill="#0a1016"/><circle cx="335" cy="70" r="21" fill="#0a1016"/>
+<g stroke="#8295a2"><circle cx="89" cy="70" r="12"/><circle cx="335" cy="70" r="12"/></g>
+</svg>
+<h1>Eidsberg <span>på sidelengs</span></h1>
+<form>
+<label for="kode">Kode til testversjonen</label>
+<input id="kode" type="password" autocomplete="off" spellcheck="false" required aria-describedby="status">
+<button disabled>Åpne spillet</button>
+<p role="status" id="status" aria-live="polite"></p>
+</form>
+<noscript>Slå på JavaScript for å åpne spillet.</noscript>
+</main>
+<script type="module" src="./start.js"></script>
 </body>
 </html>

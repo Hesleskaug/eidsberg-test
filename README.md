@@ -2,13 +2,13 @@
 
 [Spill i nettleseren](https://hesleskaug.github.io/eidsberg-test/) · [Prøv 240 Turbo på tørr asfalt](https://hesleskaug.github.io/eidsberg-test/?burnout)
 
-Velg **Kjør**. Bruk WASD eller Xbox-kontroller. Åpne **Taster** i menyen for alle kontrollene.
-Spillet lagrer innstillinger og rekorder i nettleseren. Ber du om et veibilde med G, henter nettleseren det fra Statens vegvesen.
+Skriv inn koden fra den som inviterte deg, og velg **Kjør**. Bruk WASD eller Xbox-kontroller. Åpne **Taster** i menyen for alle kontrollene.
+Spillet lagrer innstillinger og rekorder i nettleseren. Slår du på radioen med N, kobler nettleseren til NRK. Ber du om et veibilde med G, henter nettleseren det fra Statens vegvesen.
 
 ## Kilder og lisenser
 
 - Terreng, bygninger og stedsnavn: © Kartverket, CC BY 4.0
-- Veier, skilt, lys og veibilder: Statens vegvesen (NVDB og Vegbilder), NLOD
+- Veier, skilt, lys, fasader og veibilder: Statens vegvesen (NVDB og Vegbilder), NLOD
 - Veinavn, gjerder, kirkegårder og detaljer: [© OpenStreetMap-bidragsytere](https://www.openstreetmap.org/copyright), ODbL
 - Skog: NIBIO SR16, NLOD
 - Grønt og hardt dekke: inneholder bearbeidede Copernicus Sentinel-data 2025
@@ -20,4 +20,4 @@ Spillet lagrer innstillinger og rekorder i nettleseren. Ber du om et veibilde me
 - Skilttegninger: Wikimedia Commons, offentlig eiendom
 - Skrifter: Overpass og Barlow, SIL OFL
 
-Den bearbeidede kartdatabasen ligger i [world](world/) og er tilgjengelig under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). De enkelte innholdskildene beholder sine respektive lisenser. Se også [lisenser for skrifter og Three.js](lisenser.txt).
+Den bearbeidede kartdatabasen ligger i den krypterte spillpakken under `world/` og er tilgjengelig for testerne under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). De enkelte innholdskildene beholder sine respektive lisenser. Se også [lisenser for skrifter og Three.js](lisenser.txt).
