@@ -2,40 +2,161 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%2313100e'/%3E%3Cpath d='M10 9h6l-6 22H4zm10 0h6l-6 22h-6zm10 0h6l-6 22h-6z' fill='%23ffb440'/%3E%3C/svg%3E">
+<link rel="preload" href="./barlow-900i.woff2" as="font" type="font/woff2" crossorigin>
 <title>Eidsberg på sidelengs</title>
 <style id="portstil">
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 24%,#22323d,transparent 62%),#0a1016;color:#f8f6ef;font:16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:2rem 1.35rem}
-main{width:min(100%,25rem)}svg{width:100%;display:block;margin-bottom:1.7rem}
-h1{font:italic 900 clamp(2rem,8vw,2.55rem)/1.08 system-ui;letter-spacing:-.05em;text-transform:uppercase;margin:0 0 2rem}h1 span{color:#ffb440;display:block}
-label{display:block;font-size:.93rem;font-weight:650;margin-bottom:.6rem}
-input,button{border-radius:6px;display:block;width:100%;padding:.95rem 1rem;font:inherit}
-input{color:inherit;background:#081016;border:1px solid #657781;letter-spacing:.05em}input:focus-visible,button:focus-visible{outline:2px solid #ffb440;outline-offset:3px}
-button{margin-top:1rem;background:#ffb440;border:0;font-weight:800;color:#15100b;cursor:pointer}
-button:hover{background:#ffca75}button:disabled{opacity:.6}p{margin:.85rem 0 0;min-height:2.6em;font-size:.9rem;color:#d3dce2}
+@font-face{font-family:BarlowPort;src:url(./barlow-900i.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:OverpassPort;src:url(./overpass-600.woff2) format("woff2");font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{
+  --lys:#f8f6ef;--gul:#ffb440;--bakke:#0c0a09;
+  margin:0;background:var(--bakke);color:var(--lys);color-scheme:dark;
+  font:600 1rem/1.35 OverpassPort,system-ui,sans-serif;
+}
+::selection{background:var(--gul);color:var(--bakke)}
+main{
+  position:relative;isolation:isolate;min-height:100vh;min-height:100svh;
+  display:grid;align-items:center;padding:2rem max(7vw,env(safe-area-inset-left));
+}
+.motiv{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.motiv img{
+  position:absolute;right:0;top:0;
+  width:92%;height:min(100%,54vw);object-fit:cover;object-position:50% 53%;
+  mask-image:linear-gradient(to right,transparent,#000 28%);
+}
+.motiv::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(12,10,9,.7),transparent 25%);
+}
+@media (max-aspect-ratio: 50/27){
+  .motiv{mask-image:linear-gradient(to bottom,#000 41vw,transparent 54vw)}
+}
+.innhold{width:clamp(18rem,28vw,29rem)}
+h1{margin:0 0 clamp(2rem,6vh,4rem)}
+h1 svg{display:block;width:100%;overflow:visible;font:italic 900 110px BarlowPort,sans-serif;fill:currentColor}
+h1 .under{font-size:54px;fill:var(--gul)}
+form{position:relative}
+label{display:block;margin-bottom:.55rem}
+button,input{font:inherit;border-radius:6px;color:inherit}
+input{
+  display:block;width:100%;height:3.5rem;background:rgba(14,12,11,.8);
+  border:1px solid #9e9284;padding:.15rem 3.35rem 0 1rem;caret-color:var(--gul);
+}
+input[type=password]{letter-spacing:.16em}
+input::placeholder{color:#beb5ab;letter-spacing:normal}
+input::-ms-reveal{display:none}
+.felt{position:relative}
+button{cursor:pointer;touch-action:manipulation;border:none}
+button svg{width:1.45rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vis{position:absolute;inset:4px 4px 4px auto;width:3rem;background:transparent;color:#d2c8bc;place-items:center;padding:0}
+.vis:not([hidden]){display:grid}
+.vis:hover{color:var(--lys)}
+.vis[aria-pressed=false] .strek{display:none}
+.start{
+  display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 1.25rem;
+  height:3.6rem;margin-top:.88rem;background:var(--gul);color:#18110b;text-transform:uppercase;
+  font:italic 900 1.5rem/1 BarlowPort,sans-serif;letter-spacing:.025em;
+}
+.start svg{width:1.75rem;stroke-width:2.3}
+.start:hover{background:#ffc361}
+.start:active{background:#f7a321}
+.start:disabled{opacity:.75;cursor:wait}
+@media (prefers-reduced-motion:no-preference){
+  .start svg{transition:transform .2s ease-out}
+  .start:enabled:hover svg{transform:translateX(.3rem)}
+}
+:focus-visible{outline:2px solid var(--gul);outline-offset:3px}
+.start:focus-visible{outline-color:var(--lys)}
+#status{font-size:.96rem;margin:0;position:absolute;top:calc(100% + .85rem);color:var(--lys)}
+input[aria-invalid=true]{border-color:#ff987c}
+form:has([aria-invalid=true]) #status{color:#ffb19a}
+.styring{
+  position:absolute;bottom:max(5vh,env(safe-area-inset-bottom));display:flex;gap:1.6rem;
+  color:#ddd5c9;font-size:.92rem;line-height:1;
+}
+.styring span{display:flex;align-items:center;gap:.55rem}
+.styring svg{width:1.65rem;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:970px) and (min-aspect-ratio:6/5){
+  main{padding-inline:max(5vw,env(safe-area-inset-left))}
+  .innhold{width:max(14rem,32vw)}
+}
+@media (max-height:570px) and (min-aspect-ratio:6/5){
+  main{padding-block:1rem 2.5rem}
+  h1{margin-bottom:1.25rem;max-width:75vh}
+  .styring{display:none}
+  .start,input{height:2.9rem}
+  .start{margin-top:.65rem}
+  #status{position:static;margin-top:.6rem}
+  #status:empty{display:none}
+}
+@media (max-aspect-ratio:6/5), (max-width:620px){
+  main{
+    display:flex;flex-direction:column;padding:0 max(1.5rem,env(safe-area-inset-left)) max(1.5rem,env(safe-area-inset-bottom));
+    justify-content:flex-start;
+  }
+  .motiv{
+    position:relative;inset:auto;width:100vw;height:min(80vw,49svh);min-height:12rem;
+    mask-image:linear-gradient(to top,transparent,#000 22%);
+  }
+  .motiv img{width:146%;height:100%;object-position:50% 56%;right:-4%;mask-image:none}
+  .motiv::after{display:none}
+  .innhold{width:min(100%,24rem);margin:auto 0}
+  h1{max-width:min(75vw,38svh);margin:.65rem auto clamp(1.5rem,4svh,2.5rem)}
+  .styring{position:static;display:flex;justify-content:center;margin-top:4rem;font-size:.85rem;gap:1rem}
+  .start,input{height:3.25rem}
+}
+@media (max-height:665px) and (max-aspect-ratio:6/5){
+  .styring{display:none}
+  main{padding-bottom:2.8rem}
+  #status{top:calc(100% + .5rem)}
+}
+@media (min-aspect-ratio:6/5) and (max-height:335px){
+  h1{max-width:11rem;margin-bottom:.8rem}
+}
 </style>
 </head>
 <body>
 <main>
-<svg viewBox="0 0 430 101" fill="none" stroke="#e4ebef" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
-<path stroke="#8295a2" d="M0 92h427M50 99h145m149 0h38"/>
-<path d="M64 74H39l-4-10 4-27 68-6 24-26q54-6 116 0l45 29 100 8 9 5 3 26-45 2m-49 0H114M39 55l357 2M112 32l179 2M126 31l16-21 51-1-1 24m9 0-1-24 42 1 35 23m-149 4 1 30h148l-1-30m-81 0v30m-56-24h13m54 0h13"/>
-<path stroke="#ffb440" stroke-width="6" d="M39 43h17m323 6h19"/>
-<circle cx="89" cy="70" r="21" fill="#0a1016"/><circle cx="335" cy="70" r="21" fill="#0a1016"/>
-<g stroke="#8295a2"><circle cx="89" cy="70" r="12"/><circle cx="335" cy="70" r="12"/></g>
-</svg>
-<h1>Eidsberg <span>på sidelengs</span></h1>
-<form>
-<label for="kode">Kode til testversjonen</label>
-<input id="kode" type="password" autocomplete="off" spellcheck="false" required aria-describedby="status">
-<button disabled>Åpne spillet</button>
-<p role="status" id="status" aria-live="polite"></p>
-</form>
-<noscript>Slå på JavaScript for å åpne spillet.</noscript>
+  <div class="motiv" aria-hidden="true"><img src="./eidsberg.webp" alt="" fetchpriority="high"></div>
+  <div class="innhold">
+    <h1 aria-label="Eidsberg på sidelengs">
+      <svg aria-hidden="true" viewBox="0 0 400 143">
+        <text x="2" y="79" textLength="396" lengthAdjust="spacingAndGlyphs">EIDSBERG</text>
+        <g class="under" transform="translate(0 6)">
+          <path opacity=".42" d="M10 98h13l-10 38H0z"/>
+          <path opacity=".72" d="M29 98h13l-10 38H19z"/>
+          <path d="M48 98h13l-10 38H38z"/>
+          <text x="68" y="136" textLength="328" lengthAdjust="spacingAndGlyphs">PÅ SIDELENGS</text>
+        </g>
+      </svg>
+    </h1>
+    <form>
+      <label for="kode">Kode til testversjonen</label>
+      <div class="felt">
+        <input id="kode" type="password" placeholder="Skriv inn koden" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="status">
+        <button class="vis" type="button" hidden aria-label="Vis kode" aria-pressed="false" aria-controls="kode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12Q6 5 12 5T22 12Q18 19 12 19T2 12Z"/><circle cx="12" cy="12" r="3"/>
+            <path class="strek" d="M3 3l18 18"/>
+          </svg>
+        </button>
+      </div>
+      <button class="start" type="submit" disabled>Åpne spillet
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 12h21m-8-8 8 8-8 8"/></svg>
+      </button>
+      <p role="status" id="status" aria-live="polite"></p>
+    </form>
+    <noscript>Slå på JavaScript for å åpne spillet.</noscript>
+    <div class="styring">
+      <span><svg viewBox="0 0 28 22" aria-hidden="true"><rect x="1" y="3" width="26" height="16" rx="2"/><path d="M5 7h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M5 11h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M9 15h10"/></svg>Tastatur</span>
+      <span><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M9 4c-4-1-5 2-6 5S0 19 3 19s5-5 7-5h8c2 0 4 5 7 5s1-7 0-10-2-6-6-5q-5 1-10 0Z"/><path d="M6 9h5M8.5 6.5v5M18 10h.4m2.2-2.5h.4"/></svg>Xbox-kontroller</span>
+    </div>
+  </div>
 </main>
-<script type="module" src="./start.js"></script>
+<script type="module" src="./start.js?v=2"></script>
 </body>
 </html>

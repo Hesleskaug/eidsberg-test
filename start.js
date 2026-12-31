@@ -2,9 +2,25 @@ import { aapne, nokkel } from './kode.js';
 
 const form = document.querySelector('form');
 const feedback = document.querySelector('[role=status]');
-const button = form.querySelector('button');
+const button = form.querySelector('button[type=submit], button:not([type])');
 const input = form.querySelector('input');
 const root = new URL('./', location.href);
+const show = form.querySelector('.vis');
+// En åpen fane kan fortsatt ha den gamle siden uten visningsknapp.
+if (show) {
+  show.hidden = false;
+  show.addEventListener('click', () => {
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    show.setAttribute('aria-pressed', String(visible));
+  });
+}
+input.addEventListener('input', () => {
+  if (input.hasAttribute('aria-invalid')) {
+    input.removeAttribute('aria-invalid');
+    feedback.textContent = '';
+  }
+});
 
 async function start({ html, paths }, key) {
   const sw = navigator.serviceWorker;
@@ -50,6 +66,8 @@ form.addEventListener('submit', async event => {
     return;
   }
   button.disabled = true;
+  input.readOnly = true;
+  input.removeAttribute('aria-invalid');
   feedback.textContent = 'Sjekker koden …';
   try {
     const key = await nokkel(input.value);
@@ -60,7 +78,9 @@ form.addEventListener('submit', async event => {
     try {
       data = await aapne(key, 'start.bin', bytes);
     } catch {
+      input.setAttribute('aria-invalid', 'true');
       feedback.textContent = 'Feil kode. Prøv igjen.';
+      input.focus();
       input.select();
       return;
     }
@@ -72,6 +92,7 @@ form.addEventListener('submit', async event => {
     feedback.textContent = 'Kunne ikke åpne spillet. Last siden på nytt i et vanlig nettleservindu.';
     if (!form.isConnected) document.body.append(feedback);
   } finally {
+    input.readOnly = false;
     button.disabled = false;
   }
 });
