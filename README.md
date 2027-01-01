@@ -2,7 +2,7 @@
 
 [Spill i nettleseren](https://hesleskaug.github.io/eidsberg-test/) · [Prøv 240 Turbo på tørr asfalt](https://hesleskaug.github.io/eidsberg-test/?burnout)
 
-Skriv inn koden fra den som inviterte deg, og velg **Kjør**. Bruk WASD eller Xbox-kontroller. Åpne **Taster** i menyen for alle kontrollene.
+Skriv inn koden fra den som inviterte deg, og velg **Kjør**. Har du fått en lenke til en tid eller en rute, åpner du den og skriver koden der. Bruk WASD eller Xbox-kontroller. Åpne **Taster** i menyen for alle kontrollene.
 Spillet lagrer innstillinger og rekorder i nettleseren. Slår du på radioen med N, kobler nettleseren til NRK. Ber du om et veibilde med G, henter nettleseren det fra Statens vegvesen.
 
 ## Kilder og lisenser
