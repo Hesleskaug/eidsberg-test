@@ -17,7 +17,7 @@ Spillet lagrer innstillinger og rekorder i nettleseren. Slår du på radioen med
 - Hjulkapsler på GL: [Volvo Hubcap av sweddle](https://sketchfab.com/3d-models/volvo-hubcap-b735bf039a8140e993a4ea3092dd6716), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), tilpasset hjulene.
 - Hansker på vår- og sommerføre: [Gloves for fps game av bobeer](https://sketchfab.com/3d-models/gloves-for-fps-game-3b321da343714e9597e3e86af8a0a7a6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Høyre hanske er formet rundt rattet, speilet og farget om. Ermene og vintervottene er laget til spillet.
 - Overflater, himmel og grantrær: [Poly Haven](https://polyhaven.com), CC0
-- Motorlyd i 240 Turbo fra j_soundeffects på Freesound, *Engine Start Idle Rev Shut Off* (1990 Volvo 240 DL) med [åpent](https://freesound.org/people/j_soundeffects/sounds/639226/) og [lukket panser](https://freesound.org/people/j_soundeffects/sounds/639227/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Utdrag er filtrert, nivåjustert og klippet til løkker som blandes med syntetisk eksos og turbolyd.
+- Motorlyd i 240 GL og 240 Turbo fra j_soundeffects på Freesound, *Engine Start Idle Rev Shut Off* (1990 Volvo 240 DL) med [åpent](https://freesound.org/people/j_soundeffects/sounds/639226/) og [lukket panser](https://freesound.org/people/j_soundeffects/sounds/639227/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Utdrag er filtrert, nivåjustert og klippet til løkker som blandes med syntetisk innsug og eksos. Turbolyden er laget for 240 Turbo.
 - Skilttegninger: Wikimedia Commons, offentlig eiendom
 - Skrifter: Overpass og Barlow, SIL OFL
 
